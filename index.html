@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arab Traders Inc. — Trading & Logistics, MENA Region</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #eef5ff 0%, #f7fbff 50%, #edf4ff 100%);
+            color: #17324d;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        :root {
+            --bg: #f4f8fd;
+            --bg2: #e9f2fc;
+            --card: #ffffff;
+            --card2: #f7fbff;
+            --line: #d5e4f5;
+            --line2: #c5d9ee;
+            --text: #17324d;
+            --text2: #4f6f8f;
+            --heading: #0f2740;
+            --blue: #2d6bb3;
+            --blue2: #4d90dc;
+            --blue3: #dcecff;
+            --soft: #f1f7ff;
+            --shadow: 0 16px 40px rgba(50, 95, 150, 0.10);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(77, 144, 220, 0.12), transparent 32%),
+                radial-gradient(circle at 100% 15%, rgba(45, 107, 179, 0.08), transparent 28%),
+                radial-gradient(circle at 50% 100%, rgba(77, 144, 220, 0.08), transparent 30%);
+            z-index: -1;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 42px;
+        }
+
+        .nav-logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            text-decoration: none;
+        }
+
+        .nav-logo-img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 0;
+            background: transparent;
+            flex-shrink: 0;
+            mix-blend-mode: multiply;
+            opacity: .92;
+        }
+
+        .nav-logo-text {
+            display: flex;
+            flex-direction: column
+        }
+
+        .nav-logo-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--heading);
+            line-height: 1.1
+        }
+
+        .nav-logo-sub {
+            font-size: .68rem;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--text2);
+            margin-top: 4px
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+            align-items: center
+        }
+
+        .nav-links a {
+            padding: 10px 14px;
+            border-radius: 999px;
+            color: var(--text2);
+            font-size: .85rem;
+            font-weight: 600;
+            transition: .25s
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--blue3);
+            color: var(--blue)
+        }
+
+        .hb {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px
+        }
+
+        .hb span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--heading);
+            margin: 5px 0;
+            transition: .25s
+        }
+
+        .mob {
+            display: none;
+            position: fixed;
+            inset: 75px 16px auto 16px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            padding: 14px;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 1001
+        }
+
+        .mob.open {
+            display: flex
+        }
+
+        .mob a {
+            padding: 12px 14px;
+            border-radius: 12px;
+            color: var(--heading);
+            font-weight: 600
+        }
+
+        .mob a:hover {
+            background: var(--soft)
+        }
+
+        .page {
+            display: none
+        }
+
+        .page.active {
+            display: block
+        }
+
+        .section-wrap {
+            padding: 72px 42px
+        }
+
+        .pg-kicker,
+        .hero-kicker span {
+            font-size: .74rem;
+            font-weight: 700;
+            color: var(--blue);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .pg-title,
+        .hero h1,
+        .split-copy h2,
+        .mini-card h3,
+        .home-intro h2,
+        .panel-title,
+        .send-title,
+        .clients-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--heading);
+        }
+
+        .pg-title {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            line-height: 1.05;
+            margin: 12px 0 14px
+        }
+
+        .pg-sub {
+            max-width: 760px;
+            color: var(--text2);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 42px
+        }
+
+        .hero {
+            min-height: calc(100vh - 79px);
+            display: grid;
+            grid-template-columns: 1.2fr .9fr;
+            gap: 34px;
+            align-items: center;
+            padding: 54px 42px 64px;
+        }
+
+        .hero-copy {
+            max-width: 760px
+        }
+
+        .hero-kicker {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px
+        }
+
+        .hero-kicker-line {
+            width: 34px;
+            height: 2px;
+            background: var(--blue2);
+            border-radius: 10px
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 5.4rem);
+            line-height: 1.02;
+            margin-bottom: 18px
+        }
+
+        .hero h1 em,
+        .pg-title em,
+        .split-copy h2 em,
+        .home-intro h2 em {
+            font-style: italic;
+            color: var(--blue)
+        }
+
+        .hero-desc {
+            font-size: 1.02rem;
+            line-height: 1.9;
+            color: var(--text2);
+            max-width: 610px;
+            margin-bottom: 28px
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .btn-blue,
+        .cf-sub {
+            background: linear-gradient(135deg, var(--blue2), var(--blue));
+            color: #fff;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-size: .9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+            box-shadow: 0 12px 24px rgba(77, 144, 220, .18);
+        }
+
+        .btn-blue:hover,
+        .cf-sub:hover {
+            transform: translateY(-2px)
+        }
+
+        .btn-outline {
+            border: 1px solid var(--line2);
+            background: #fff;
+            color: var(--heading);
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-size: .9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .btn-outline:hover {
+            background: var(--soft)
+        }
+
+        .hero-visual {
+            display: grid;
+            gap: 16px
+        }
+
+        .hero-main-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-main-card img {
+            width: 100%;
+            height: 410px;
+            object-fit: cover;
+            display: block
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, .75);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 22px 18px;
+            box-shadow: var(--shadow)
+        }
+
+        .stat-num {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--heading);
+            margin-bottom: 6px
+        }
+
+        .stat-lab {
+            display: block;
+            font-size: .78rem;
+            line-height: 1.5;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .home-intro {
+            padding: 0 42px 34px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: stretch
+        }
+
+        .home-intro-text {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            padding: 48px 40px;
+            box-shadow: var(--shadow);
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center
+        }
+
+        .home-intro h2 {
+            font-size: clamp(2.8rem, 4.7vw, 4.7rem);
+            line-height: 1.04;
+            margin-bottom: 22px
+        }
+
+        .home-intro p {
+            color: var(--text2);
+            line-height: 1.9;
+            font-size: 1.1rem;
+            max-width: 720px
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            align-self: stretch
+        }
+
+        .mini-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 26px;
+            box-shadow: var(--shadow);
+            height: 100%
+        }
+
+        .mini-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: var(--blue3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            margin-bottom: 16px
+        }
+
+        .mini-card.no-icon .mini-icon {
+            display: none;
+        }
+
+        .mini-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px
+        }
+
+        .mini-card p {
+            color: var(--text2);
+            line-height: 1.75;
+            font-size: .95rem
+        }
+
+        .clients-panel {
+            padding: 20px 42px 80px
+        }
+
+        .clients-box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            padding: 34px;
+            box-shadow: var(--shadow)
+        }
+
+        .clients-title {
+            font-size: 2rem;
+            margin-bottom: 10px
+        }
+
+        .clients-sub {
+            color: var(--text2);
+            line-height: 1.8;
+            margin-bottom: 26px;
+            max-width: 760px
+        }
+
+        .client-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px
+        }
+
+        .client-item {
+            background: var(--card2);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 22px 16px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--heading);
+            min-height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.35
+        }
+
+        .client-item.small {
+            font-size: .92rem
+        }
+
+        .split-panel {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 26px;
+            align-items: stretch;
+            margin-bottom: 28px
+        }
+
+        .split-panel.reverse {
+            grid-template-columns: .95fr 1.05fr
+        }
+
+        .split-media,
+        .split-copy {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: var(--shadow)
+        }
+
+        .split-media img {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            object-fit: cover;
+            display: block
+        }
+
+        .split-copy {
+            padding: 34px
+        }
+
+        .split-copy h2 {
+            font-size: 2rem;
+            line-height: 1.15;
+            margin-bottom: 14px
+        }
+
+        .split-copy p {
+            color: var(--text2);
+            line-height: 1.85;
+            margin-bottom: 20px;
+            font-size: .98rem
+        }
+
+        .tag-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px
+        }
+
+        .tag {
+            background: var(--soft);
+            border: 1px solid var(--line);
+            padding: 13px 16px;
+            border-radius: 14px;
+            color: var(--heading);
+            font-size: .94rem;
+            font-weight: 600
+        }
+
+        .warehouse {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 24px;
+            margin-top: 30px
+        }
+
+        .warehouse-card,
+        .warehouse-photo {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: var(--shadow)
+        }
+
+        .warehouse-card {
+            padding: 34px
+        }
+
+        .warehouse-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            color: var(--heading);
+            margin-bottom: 12px
+        }
+
+        .warehouse-card p {
+            color: var(--text2);
+            line-height: 1.85;
+            margin-bottom: 18px
+        }
+
+        .mode-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px
+        }
+
+        .mode {
+            background: var(--blue3);
+            color: var(--blue);
+            border-radius: 999px;
+            padding: 10px 14px;
+            font-weight: 700;
+            font-size: .9rem
+        }
+
+        .warehouse-stat {
+            padding: 18px 0 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .warehouse-stat strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--heading)
+        }
+
+        .warehouse-stat span {
+            display: block;
+            color: var(--text2);
+            line-height: 1.7
+        }
+
+        .warehouse-photo img {
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            object-fit: cover;
+            display: block
+        }
+
+        .service-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px
+        }
+
+        .service-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: var(--shadow)
+        }
+
+        .service-no {
+            font-size: .82rem;
+            font-weight: 800;
+            color: var(--blue);
+            letter-spacing: 1px;
+            margin-bottom: 12px
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--heading);
+            margin-bottom: 10px
+        }
+
+        .service-card p {
+            color: var(--text2);
+            line-height: 1.8
+        }
+
+        .sector-panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            padding: 32px;
+            box-shadow: var(--shadow)
+        }
+
+        .panel-title {
+            font-size: 1.9rem;
+            margin-bottom: 14px
+        }
+
+        .panel-copy {
+            color: var(--text2);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            max-width: 780px
+        }
+
+        .sector-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .sector-item {
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 14px 16px;
+            font-weight: 600;
+            color: var(--heading)
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+            align-items: start
+        }
+
+        .about-box,
+        .leader-box,
+        .timeline-box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            padding: 34px;
+            box-shadow: var(--shadow)
+        }
+
+        .about-box h2,
+        .leader-box h3,
+        .timeline-box h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--heading);
+            margin-bottom: 14px
+        }
+
+        .about-box h2 {
+            font-size: 2rem
+        }
+
+        .about-box p,
+        .leader-box p,
+        .timeline-box p {
+            color: var(--text2);
+            line-height: 1.85;
+            font-size: .98rem
+        }
+
+        .about-photo {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: var(--shadow)
+        }
+
+        .about-photo img {
+            width: 100%;
+            height: 100%;
+            min-height: 520px;
+            object-fit: cover;
+            display: block
+        }
+
+        .leader-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px
+        }
+
+        .leader-item {
+            border: 1px solid var(--line);
+            background: var(--soft);
+            border-radius: 16px;
+            padding: 16px 18px
+        }
+
+        .leader-item strong {
+            display: block;
+            color: var(--heading);
+            font-size: 1rem
+        }
+
+        .leader-item span {
+            display: block;
+            color: var(--text2);
+            font-size: .88rem;
+            margin-top: 4px
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 26px
+        }
+
+        .about-stat {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow)
+        }
+
+        .about-stat strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--heading);
+            margin-bottom: 6px
+        }
+
+        .about-stat span {
+            color: var(--text2);
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: .92fr 1.08fr;
+            gap: 24px
+        }
+
+        .info-panel,
+        .form-panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            padding: 34px;
+            box-shadow: var(--shadow)
+        }
+
+        .send-title {
+            font-size: 2rem;
+            margin-bottom: 12px
+        }
+
+        .info-panel p,
+        .form-panel p {
+            color: var(--text2);
+            line-height: 1.85
+        }
+
+        .info-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 22px
+        }
+
+        .info-item {
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 16px 18px
+        }
+
+        .info-item label {
+            display: block;
+            font-size: .76rem;
+            color: var(--blue);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px
+        }
+
+        .info-item div,
+        .info-item a {
+            color: var(--heading);
+            line-height: 1.7
+        }
+
+        .map-panel {
+            margin-top: 18px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--card2)
+        }
+
+        .map-panel iframe {
+            width: 100%;
+            height: 260px;
+            border: 0;
+            display: block
+        }
+
+        .map-panel small {
+            display: block;
+            padding: 14px 16px;
+            color: var(--text2);
+            line-height: 1.7
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .cf-g {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px
+        }
+
+        .cf-g label {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--heading)
+        }
+
+        .cf-g input,
+        .cf-g select,
+        .cf-g textarea {
+            background: #fff;
+            border: 1px solid var(--line2);
+            border-radius: 14px;
+            padding: 14px 15px;
+            color: var(--heading);
+            outline: none;
+        }
+
+        .cf-g input:focus,
+        .cf-g select:focus,
+        .cf-g textarea:focus {
+            border-color: var(--blue2);
+            box-shadow: 0 0 0 4px rgba(77, 144, 220, 0.10)
+        }
+
+        .cf-g textarea {
+            min-height: 140px;
+            resize: vertical
+        }
+
+        .cf-msg {
+            display: none;
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            font-weight: 600
+        }
+
+        .cf-msg.ok {
+            display: block;
+            background: #e9f8ee;
+            border: 1px solid #b6e2c0;
+            color: #257a3d
+        }
+
+        .cf-msg.err {
+            display: block;
+            background: #fff0f0;
+            border: 1px solid #f1c1c1;
+            color: #aa3030
+        }
+
+        footer {
+            padding: 0 42px 42px
+        }
+
+        .footer-box {
+            background: #eaf3ff;
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            padding: 26px 28px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 24px
+        }
+
+        .footer-brand p,
+        .footer-col a,
+        .footer-col div {
+            color: var(--text2);
+            line-height: 1.8;
+            font-size: .92rem
+        }
+
+        .footer-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--heading);
+            margin-bottom: 10px
+        }
+
+        .footer-col h4 {
+            font-size: .85rem;
+            color: var(--blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .footer-note {
+            padding: 16px 8px 0;
+            color: var(--text2);
+            font-size: .85rem
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .6s ease, transform .6s ease
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none
+        }
+
+        .mini-card.no-icon .mini-icon {
+            display: none;
+        }
+
+        .wa-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 18px;
+            background: #25D366;
+            color: #fff;
+            border: none;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: .92rem;
+            font-weight: 700;
+            transition: .25s;
+            box-shadow: 0 12px 24px rgba(37, 211, 102, .18);
+        }
+
+        .wa-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .client-item {
+            background: var(--card2);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 18px 16px;
+            text-align: center;
+            min-height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.35;
+        }
+
+        .client-item img {
+            max-width: 160px;
+            max-height: 58px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: none;
+        }
+
+        .client-item.logo-tall img {
+            max-height: 58px;
+        }
+
+        .client-item span {
+            display: none;
+        }
+
+        @media (max-width:900px) {
+            .hero {
+                gap: 24px;
+                padding-top: 34px;
+            }
+
+            .hero-btns,
+            .hero-stats,
+            .client-grid,
+            .service-cards,
+            .sector-grid,
+            .about-stats,
+            .form-row,
+            .quick-grid,
+            .tag-grid {
+                gap: 12px;
+            }
+
+            .split-copy,
+            .warehouse-card,
+            .about-box,
+            .leader-box,
+            .timeline-box,
+            .info-panel,
+            .form-panel,
+            .home-intro-text,
+            .clients-box {
+                padding: 24px;
+            }
+        }
+
+
+        @media (max-width:1100px) {
+
+            .hero,
+            .home-intro,
+            .split-panel,
+            .warehouse,
+            .about-grid,
+            .contact-layout,
+            .footer-box {
+                grid-template-columns: 1fr
+            }
+
+            .hero-stats,
+            .service-cards,
+            .sector-grid,
+            .about-stats,
+            .client-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media (max-width:760px) {
+            nav {
+                padding: 12px 16px
+            }
+
+            .nav-links {
+                display: none
+            }
+
+            .hb {
+                display: block
+            }
+
+            .nav-logo-img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .nav-logo-name {
+                font-size: 1rem;
+            }
+
+            .nav-logo-sub {
+                font-size: .62rem;
+                letter-spacing: 1.2px;
+            }
+
+            .hero,
+            .section-wrap,
+            .home-intro,
+            .clients-panel,
+            footer {
+                padding-left: 16px;
+                padding-right: 16px
+            }
+
+            .hero {
+                padding-top: 24px;
+                padding-bottom: 40px;
+                min-height: auto;
+            }
+
+            .hero h1,
+            .pg-title {
+                line-height: 1.08;
+            }
+
+            .hero-main-card img,
+            .split-media img,
+            .warehouse-photo img,
+            .about-photo img {
+                height: 240px;
+                min-height: 240px;
+            }
+
+            .hero-stats,
+            .quick-grid,
+            .tag-grid,
+            .service-cards,
+            .sector-grid,
+            .about-stats,
+            .client-grid,
+            .form-row,
+            .contact-layout,
+            .about-grid,
+            .split-panel,
+            .warehouse,
+            .footer-box {
+                grid-template-columns: 1fr
+            }
+
+            .stat-card,
+            .mini-card,
+            .service-card,
+            .about-stat,
+            .client-item {
+                min-height: auto;
+            }
+
+            .split-copy,
+            .warehouse-card,
+            .about-box,
+            .leader-box,
+            .timeline-box,
+            .info-panel,
+            .form-panel,
+            .home-intro-text,
+            .clients-box,
+            .footer-box {
+                padding: 20px;
+            }
+
+            .client-item img {
+                max-width: 130px;
+                max-height: 40px;
+            }
+
+            .map-panel iframe {
+                height: 220px;
+            }
+
+            .btn-blue,
+            .btn-outline,
+            .cf-sub,
+            .wa-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-btns {
+                width: 100%;
+            }
+
+            .mob {
+                inset: 72px 12px auto 12px;
+            }
+
+            .footer-box {
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="#" class="nav-logo-wrap" onclick="sp('home',null);return false;">
+            <img class="nav-logo-img" alt="Arab Traders Inc. logo"
+                src="https://image2url.com/r2/default/images/1775395728124-372310cc-aa0f-4e5f-9c57-053133fb1320.png">
+            <div class="nav-logo-text">
+                <div class="nav-logo-name">Arab Traders Inc.</div>
+                <div class="nav-logo-sub">MENA Region · Est. 1973</div>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#" onclick="sp('home',this);return false;" class="active">Home</a></li>
+            <li><a href="#" onclick="sp('trading',this);return false;">Trading & Logistics</a></li>
+            <li><a href="#" onclick="sp('commercial',this);return false;">Commercial Services</a></li>
+            <li><a href="#" onclick="sp('about',this);return false;">About Us</a></li>
+            <li><a href="#" onclick="sp('contact',this);return false;">Contact Us</a></li>
+        </ul>
+        <button class="hb" id="hbtn" onclick="tm()"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="mob" id="mobm">
+        <a href="#" onclick="sp('home',null);tm();return false;">Home</a>
+        <a href="#" onclick="sp('trading',null);tm();return false;">Trading & Logistics</a>
+        <a href="#" onclick="sp('commercial',null);tm();return false;">Commercial Services</a>
+        <a href="#" onclick="sp('about',null);tm();return false;">About Us</a>
+        <a href="#" onclick="sp('contact',null);tm();return false;">Contact Us</a>
+    </div>
+
+    <div id="page-home" class="page active">
+        <section class="hero">
+            <div class="hero-copy reveal">
+                <div class="hero-kicker">
+                    <div class="hero-kicker-line"></div><span>Trusted in the MENA Region Since 1973</span>
+                </div>
+                <h1>Trading Across the <br><em>Middle East & North Africa</em></h1>
+                <p class="hero-desc">Arab Traders Inc. connects global supply networks with markets across the MENA
+                    region through commodities trading, specialized goods, logistics support, project execution, and
+                    commercial services.</p>
+                <div class="hero-btns">
+                    <button class="btn-blue" onclick="sp('trading',null)">Explore Services</button>
+                    <button class="btn-outline" onclick="sp('contact',null)">Contact Us</button>
+                </div>
+            </div>
+            <div class="hero-visual reveal">
+                <div class="hero-main-card">
+                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1400&q=80"
+                        alt="International cargo logistics">
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card"><span class="stat-num">50+</span><span class="stat-lab">Years in
+                            Business</span></div>
+                    <div class="stat-card"><span class="stat-num">MENA</span><span class="stat-lab">Regional
+                            Coverage</span></div>
+                    <div class="stat-card"><span class="stat-num">10K m²</span><span class="stat-lab">Warehouse Near
+                            Airport</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-intro">
+            <div class="home-intro-text reveal">
+                <div class="pg-kicker">Overview</div>
+                <h2>A Family Business Built on <em>Trust and Experience</em></h2>
+                <p>Arab Traders Inc. is a regional company based in Amman, Jordan. Founded in 1973 by Mr. Abdel Elah
+                    Tabbaa, the company grew from commodity trading into a broader business covering logistics,
+                    specialized goods, project execution, and commercial services across the MENA region. Today, it
+                    continues as a second-generation family business led by CEO Ahmad Tabbaa and COO Tamer Tabbaa.</p>
+            </div>
+            <div class="quick-grid reveal">
+                <div class="mini-card">
+                    <div class="mini-icon">🌾</div>
+                    <h3>Commodities Trading</h3>
+                    <p>Wheat, barley, sugar, rice, cement, fuel oil, and fertilizer products sourced and delivered
+                        across the region.</p>
+                </div>
+                <div class="mini-card">
+                    <div class="mini-icon">🚚</div>
+                    <h3>Logistics</h3>
+                    <p>Air, sea, and land transportation backed by warehousing capacity near Queen Alia Airport in
+                        Amman.</p>
+                </div>
+                <div class="mini-card no-icon">
+                    <div class="mini-icon">⚙️</div>
+                    <h3>Specialized Goods</h3>
+                    <p>Industrial equipment, vehicles, telecom systems, mining machinery, surveying tools, and
+                        laboratory supplies.</p>
+                </div>
+                <div class="mini-card">
+                    <div class="mini-icon">🏢</div>
+                    <h3>Commercial Services</h3>
+                    <p>Agency representation, project execution, and trade support for industrial and
+                        infrastructure-related sectors.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="clients-panel reveal">
+            <div class="clients-box">
+                <h2 class="clients-title">Some of the people we worked with</h2>
+                <div class="client-grid">
+                    <div class="client-item"><img
+                            src="https://image2url.com/r2/default/images/1775396883108-d42d699c-e69e-42fc-bb5c-0ec69cb37711.png"
+                            alt="AWB logo"></div>
+                    <div class="client-item"><img
+                            src="https://image2url.com/r2/default/images/1775396934661-6c04822b-2b8d-4abf-a558-63ae4d486e65.png"
+                            alt="Buhler logo"></div>
+                    <div class="client-item logo-tall"><img
+                            src="https://image2url.com/r2/default/images/1775396981938-780453c1-d4d6-4f3c-8692-23d02b5bf74a.png"
+                            alt="Leica Geosystems logo"></div>
+                    <div class="client-item"><img
+                            src="https://image2url.com/r2/default/images/1775397042643-f7719271-cd8c-4cb5-96c8-a34003bc4c68.png"
+                            alt="Whessoe logo"></div>
+                    <div class="client-item"><img
+                            src="https://image2url.com/r2/default/images/1775397295374-8c6c11c8-319d-4ddc-a552-f0267344c28b.png"
+                            alt="SOMICO logo"></div>
+                    <div class="client-item"><img
+                            src="https://image2url.com/r2/default/images/1775397370700-e9478190-ad8e-470e-b115-b4448e681f78.png"
+                            alt="SNC Lavalin logo"></div>
+                    <div class="client-item"><img
+                            src="https://image2url.com/r2/default/images/1775397460193-b5637444-9ac5-4174-8b00-449744617307.png"
+                            alt="Sumitomo Corporation logo"></div>
+                    <div class="client-item"><img
+                            src="https://image2url.com/r2/default/images/1775397536577-a567b193-5a88-4f9f-9e59-50dbf6da8f69.png"
+                            alt="VIGAN logo"></div>
+                    <div class="client-item"><img
+                            src="https://image2url.com/r2/default/images/1775397684649-0c202b86-0e71-428f-9c9a-97a9b77f6971.png"
+                            alt="Louis Dreyfus Company logo"></div>
+                    <div class="client-item"><img
+                            src="https://image2url.com/r2/default/images/1775397781037-8c1dfe6d-a724-420c-bbcb-938dd1d53fbc.png"
+                            alt="Nippon Jordan Fertilizer Co. logo"></div>
+                </div>
+            </div>
+    </div>
+    </section>
+
+
+    </div>
+
+    <div id="page-trading" class="page">
+        <div class="section-wrap">
+            <div class="pg-kicker">What We Move</div>
+            <h2 class="pg-title">Trading & <em>Logistics</em></h2>
+            <p class="pg-sub">Arab Traders Inc. handles the supply chain from sourcing and procurement to regional
+                movement and delivery across the Middle East and North Africa.</p>
+
+            <div class="split-panel reveal">
+                <div class="split-media">
+                    <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1400&q=80"
+                        alt="Bulk grain and commodities logistics">
+                </div>
+                <div class="split-copy">
+                    <h2>Commodities We <em>Trade</em></h2>
+                    <p>We source and trade a wide range of agricultural and industrial commodities through established
+                        procurement channels, supplying buyers across the MENA region.</p>
+                    <div class="tag-grid">
+                        <div class="tag">Wheat</div>
+                        <div class="tag">Barley</div>
+                        <div class="tag">Sugar</div>
+                        <div class="tag">Rice</div>
+                        <div class="tag">Cement</div>
+                        <div class="tag">Fuel Oil</div>
+                        <div class="tag">DAP (Fertilizer)</div>
+                        <div class="tag">Bulk Grains</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="split-panel reverse reveal">
+                <div class="split-copy">
+                    <h2>Specialized <em>Goods</em></h2>
+                    <p>Beyond bulk commodities, the company supplies industrial and technical goods for public and
+                        private sector requirements across the region.</p>
+                    <div class="tag-grid">
+                        <div class="tag">Vehicles</div>
+                        <div class="tag">Mining Machinery</div>
+                        <div class="tag">Surveying Instruments</div>
+                        <div class="tag">Chemical Additives</div>
+                        <div class="tag">Telecom Systems</div>
+                        <div class="tag">Steam Turbines</div>
+                        <div class="tag">Valves & Pipes</div>
+                        <div class="tag">Laboratory Equipment</div>
+                    </div>
+                </div>
+                <div class="split-media">
+                    <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1400&q=80"
+                        alt="Industrial machinery and technical equipment"
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=80';">
+                </div>
+            </div>
+
+            <div class="warehouse reveal">
+                <div class="warehouse-card">
+                    <h3>Logistics & Warehousing</h3>
+                    <p>Logistics is a core part of our operations. Arab Traders Inc. facilitates movement to and from
+                        the region through air, sea, and land transport, supported by warehousing capacity in Amman.</p>
+                    <div class="mode-row">
+                        <div class="mode">Air Freight</div>
+                        <div class="mode">Sea Freight</div>
+                        <div class="mode">Land Transport</div>
+                    </div>
+                    <div class="warehouse-stat">
+                        <strong>10,000 m²</strong>
+                        <span>Warehouse facility near Queen Alia Airport, Amman</span>
+                    </div>
+                </div>
+                <div class="warehouse-photo">
+                    <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1400&q=80"
+                        alt="Warehouse and cargo operations">
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-box">
+                <div class="footer-brand">
+                    <img class="nav-logo-img"
+                        src="https://image2url.com/r2/default/images/1775395728124-372310cc-aa0f-4e5f-9c57-053133fb1320.png"
+                        alt="Arab Traders Inc. logo" style="margin-bottom:12px">
+                    <div class="footer-name">Arab Traders Inc.</div>
+                    <p>MENA trading and logistics services from Amman, Jordan.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4><a href="#" onclick="sp('home',null);return false;">Home</a><a href="#"
+                        onclick="sp('commercial',null);return false;">Commercial Services</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div>+962 6 569 8866</div>
+                    <div>info@arabtradersinc.com</div>
+                </div>
+                <div class="footer-col">
+                    <h4>Address</h4>
+                    <div>4 Mohammed Jamman St.</div>
+                    <div>Office #301, Wadi Saqra, Amman</div>
+                </div>
+            </div>
+            <div class="footer-note">© 2025 Arab Traders Inc.</div>
+        </footer>
+    </div>
+
+    <div id="page-commercial" class="page">
+        <div class="section-wrap">
+            <div class="pg-kicker">Commercial Services</div>
+            <h2 class="pg-title">Beyond <em>Trading</em></h2>
+            <p class="pg-sub">Arab Traders Inc. operates both as agent and principal across a range of sectors,
+                supporting representation, project delivery, and trade-related commercial activity in the region.</p>
+
+            <div class="service-cards reveal">
+                <div class="service-card">
+                    <div class="service-no">01</div>
+                    <h3>Agency Representation</h3>
+                    <p>Representation for selected international suppliers and manufacturers, helping them access
+                        regional markets through local support and business development.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-no">02</div>
+                    <h3>Project Execution</h3>
+                    <p>Delivery of projects in sectors such as electric generation, telecommunications, refrigeration,
+                        mining, and water-related infrastructure.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-no">03</div>
+                    <h3>Trade Support</h3>
+                    <p>Commercial and operational support for qualified trading transactions and contracts within the
+                        MENA region.</p>
+                </div>
+            </div>
+
+            <div class="sector-panel reveal">
+                <h3 class="panel-title">Sectors We Have Operated In</h3>
+                <p class="panel-copy">The company’s work spans major industrial and infrastructure sectors, combining
+                    sourcing, logistics, commercial support, and execution experience.</p>
+                <div class="sector-grid">
+                    <div class="sector-item">Electric Generation</div>
+                    <div class="sector-item">Telecommunications</div>
+                    <div class="sector-item">Water Treatment</div>
+                    <div class="sector-item">Refrigeration</div>
+                    <div class="sector-item">Mining Operations</div>
+                    <div class="sector-item">Survey Equipment</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-box">
+                <div class="footer-brand">
+                    <img class="nav-logo-img"
+                        src="https://image2url.com/r2/default/images/1775395728124-372310cc-aa0f-4e5f-9c57-053133fb1320.png"
+                        alt="Arab Traders Inc. logo" style="margin-bottom:12px">
+                    <div class="footer-name">Arab Traders Inc.</div>
+                    <p>Commercial services and regional project support.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4><a href="#" onclick="sp('home',null);return false;">Home</a><a href="#"
+                        onclick="sp('about',null);return false;">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div>+962 6 569 8866</div>
+                    <div>info@arabtradersinc.com</div>
+                </div>
+                <div class="footer-col">
+                    <h4>Location</h4>
+                    <div>Amman, Jordan</div>
+                </div>
+            </div>
+            <div class="footer-note">© 2025 Arab Traders Inc.</div>
+        </footer>
+    </div>
+
+    <div id="page-about" class="page">
+        <div class="section-wrap">
+            <div class="pg-kicker">Who We Are</div>
+            <h2 class="pg-title">About <em>Arab Traders Inc.</em></h2>
+            <p class="pg-sub">A family-owned regional trading company with over five decades of experience operating
+                across the Middle East and North Africa.</p>
+
+            <div class="about-grid reveal">
+                <div>
+                    <div class="about-box">
+                        <h2>Built on <em>Five Decades</em> of Integrity</h2>
+                        <p>Arab Traders Inc. was founded in 1973 by Mr. Abdel Elah Tabbaa and developed into a
+                            second-generation family business serving the MENA region. Over the years, the company
+                            expanded from commodities trading into logistics, specialized goods, project support, and
+                            broader commercial services.</p>
+                        <p>This page keeps the main company-history paragraph in one place only, so the site no longer
+                            repeats the same introduction across multiple sections.</p>
+                    </div>
+                    <div class="leader-box" style="margin-top:22px">
+                        <h3>Leadership</h3>
+                        <div class="leader-list">
+                            <div class="leader-item"><strong>Ahmad Tabbaa</strong><span>Chief Executive Officer</span>
+                            </div>
+                            <div class="leader-item"><strong>Tamer Tabbaa</strong><span>Chief Operating Officer</span>
+                            </div>
+                            <div class="leader-item"><strong>Mr. Abdel Elah Tabbaa</strong><span>Founder · Established
+                                    1973</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-photo">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=80"
+                        alt="Air shipping and cargo logistics">
+                </div>
+            </div>
+
+            <div class="about-stats reveal">
+                <div class="about-stat"><strong>1973</strong><span>Year Founded</span></div>
+                <div class="about-stat"><strong>50+</strong><span>Years of Operation</span></div>
+                <div class="about-stat"><strong>MENA</strong><span>Regional Coverage</span></div>
+                <div class="about-stat"><strong>10K m²</strong><span>Warehouse Facility</span></div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-box">
+                <div class="footer-brand">
+                    <img class="nav-logo-img"
+                        src="https://image2url.com/r2/default/images/1775395728124-372310cc-aa0f-4e5f-9c57-053133fb1320.png"
+                        alt="Arab Traders Inc. logo" style="margin-bottom:12px">
+                    <div class="footer-name">Arab Traders Inc.</div>
+                    <p>A family-owned trading company operating across the MENA region since 1973.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4><a href="#" onclick="sp('home',null);return false;">Home</a><a href="#"
+                        onclick="sp('contact',null);return false;">Contact Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div>+962 6 569 8866</div>
+                    <div>info@arabtradersinc.com</div>
+                </div>
+                <div class="footer-col">
+                    <h4>Address</h4>
+                    <div>Abdel Elah Tabbaa Building</div>
+                    <div>Wadi Saqra, Amman</div>
+                </div>
+            </div>
+            <div class="footer-note">© 2025 Arab Traders Inc.</div>
+        </footer>
+    </div>
+
+    <div id="page-contact" class="page">
+        <div class="section-wrap">
+            <div class="pg-kicker">Get in Touch</div>
+            <h2 class="pg-title">Contact <em>Us</em></h2>
+            <p class="pg-sub">We respond to business enquiries as quickly as possible. The form below is wired to
+                FormSubmit, so it can actually send, but the email owner still needs to activate it once from the first
+                verification email.</p>
+
+            <div class="contact-layout reveal">
+                <div class="info-panel">
+                    <h3 class="send-title">Arab Traders Inc.</h3>
+                    <p>For commodities trading, logistics support, specialized goods, and commercial enquiries, contact
+                        the team directly using the details below or the enquiry form.</p>
+                    <div class="info-list">
+                        <div class="info-item"><label>Address</label>
+                            <div>Abdel Elah Tabbaa Building<br>4 Mohammed Jamman St., Office #301<br>Wadi Saqra,
+                                Amman<br>P.O.Box 2826 · Amman 11181 · Jordan</div>
+                        </div>
+                        <div class="info-item"><label>Telephone</label><a href="tel:+96265698866">+962 6 569 8866</a>
+                        </div>
+                        <div class="info-item"><label>Fax</label>
+                            <div>+962 6 569 8865</div>
+                        </div>
+                        <div class="info-item"><label>Email</label><a
+                                href="mailto:info@arabtradersinc.com">info@arabtradersinc.com</a></div>
+                    </div>
+                    <a class="wa-btn"
+                        href="https://wa.me/96265698866?text=Hello%20Arab%20Traders%20Inc.%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+                        target="_blank" rel="noopener">WhatsApp Message</a>
+                    <div class="map-panel">
+                        <iframe title="Arab Traders location map" loading="lazy" allowfullscreen
+                            src="https://www.google.com/maps?q=Wadi%20Saqra%20Amman%20Jordan&output=embed"></iframe>
+                        <small>Wadi Saqra, Amman, Jordan</small>
+                    </div>
+                </div>
+
+                <div class="form-panel">
+                    <h3 class="send-title">Send an Enquiry</h3>
+                    <p style="margin-bottom:20px">Send your enquiry directly and the team will receive it by email.</p>
+                    <form id="enquiryForm" action="https://formsubmit.co/ajax/info@arabtradersinc.com" method="POST">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_subject" value="New enquiry from Arab Traders website">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_replyto" value="Email">
+                        <input type="hidden" name="_next" value="https://arabtradersinc.com">
+                        <div class="form-row">
+                            <div class="cf-g"><label>Full Name</label><input name="Full Name" type="text"
+                                    placeholder="Your full name" required></div>
+                            <div class="cf-g"><label>Company</label><input name="Company" type="text"
+                                    placeholder="Your company name"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="cf-g"><label>Email Address</label><input name="Email" type="email"
+                                    placeholder="your@company.com" required></div>
+                            <div class="cf-g"><label>Phone / WhatsApp</label><input name="Phone" type="tel"
+                                    placeholder="+962..."></div>
+                        </div>
+                        <div class="cf-g">
+                            <label>Area of Interest</label>
+                            <select name="Area of Interest" required>
+                                <option value="" disabled selected>Select service area...</option>
+                                <option>Commodities Trading</option>
+                                <option>Specialized Goods</option>
+                                <option>Logistics & Warehousing</option>
+                                <option>Agency Representation</option>
+                                <option>Project Execution</option>
+                                <option>Trade Support</option>
+                                <option>General Enquiry</option>
+                            </select>
+                        </div>
+                        <div class="cf-g"><label>Country / Region</label><input name="Country / Region" type="text"
+                                placeholder="Your country"></div>
+                        <div class="cf-g"><label>Message</label><textarea name="Message"
+                                placeholder="Describe your requirement in detail..." required></textarea></div>
+                        <button type="submit" class="cf-sub">Submit Enquiry</button>
+                        <div class="cf-msg" id="cfmsg"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-box">
+                <div class="footer-brand">
+                    <img class="nav-logo-img"
+                        src="https://image2url.com/r2/default/images/1775395728124-372310cc-aa0f-4e5f-9c57-053133fb1320.png"
+                        alt="Arab Traders Inc. logo" style="margin-bottom:12px">
+                    <div class="footer-name">Arab Traders Inc.</div>
+                    <p>A regional trading company operating across the MENA region. Founded in 1973.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4><a href="#" onclick="sp('home',null);return false;">Home</a><a href="#"
+                        onclick="sp('about',null);return false;">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div>+962 6 569 8866</div>
+                    <div>info@arabtradersinc.com</div>
+                </div>
+                <div class="footer-col">
+                    <h4>Address</h4>
+                    <div>4 Mohammed Jamman St., #301</div>
+                    <div>Wadi Saqra, Amman</div>
+                </div>
+            </div>
+            <div class="footer-note">© 2025 Arab Traders Inc. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <script>
+        function sp(id, lnk) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + id).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            if (lnk) { lnk.classList.add('active'); }
+            else {
+                const targetText = id === 'home' ? '' : id === 'trading' ? 'trading' : id === 'commercial' ? 'commercial' : id === 'about' ? 'about' : 'contact';
+                if (targetText) {
+                    const match = [...document.querySelectorAll('.nav-links a')].find(a => a.textContent.trim().toLowerCase().includes(targetText));
+                    if (match) match.classList.add('active');
+                }
+            }
+            document.getElementById('mobm').classList.remove('open');
+            resetHamburger();
+            setTimeout(() => revealVisible(), 80);
+        }
+        function tm() {
+            const m = document.getElementById('mobm');
+            const h = document.querySelectorAll('#hbtn span');
+            m.classList.toggle('open');
+            if (m.classList.contains('open')) {
+                h[0].style.transform = 'translateY(7px) rotate(45deg)';
+                h[1].style.opacity = '0';
+                h[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+            } else resetHamburger();
+        }
+        function resetHamburger() {
+            document.querySelectorAll('#hbtn span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+        }
+        function revealVisible() {
+            document.querySelectorAll('.page.active .reveal').forEach((el, i) => {
+                setTimeout(() => el.classList.add('visible'), i * 90);
+            });
+        }
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+            });
+        }, { threshold: .12 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        const form = document.getElementById('enquiryForm');
+        if (form) {
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const msg = document.getElementById('cfmsg');
+                const data = new FormData(form);
+                try {
+                    const res = await fetch(form.action, {
+                        method: 'POST',
+                        body: data,
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    if (res.ok) {
+                        msg.textContent = 'Enquiry submitted successfully. The team will receive your message by email.';
+                        msg.className = 'cf-msg ok';
+                        form.reset();
+                    } else {
+                        msg.textContent = 'The form could not be submitted. Please email info@arabtradersinc.com directly.';
+                        msg.className = 'cf-msg err';
+                    }
+                } catch (err) {
+                    msg.textContent = 'The form could not be submitted. Please email info@arabtradersinc.com directly.';
+                    msg.className = 'cf-msg err';
+                }
+            });
+        }
+
+        document.querySelectorAll('.client-item img').forEach(img => {
+            img.addEventListener('error', function () {
+                this.style.display = 'none';
+                const txt = this.parentElement.querySelector('span');
+                if (txt) txt.style.display = 'inline';
+            });
+        });
+        window.addEventListener('load', revealVisible);
+    </script>
+</body>
+
+</html>
